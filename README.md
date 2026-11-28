@@ -1,50 +1,73 @@
-# qwen-jev-rsi
+# SystemOne-RSI
 
-**System-One RSI: External Muscle Memory for Language Model Agents**  
-**System-One RSI：面向语言模型智能体的外置肌肉记忆**
+System-One RSI: External Muscle Memory for Language Model Agents
 
-An academic project page exploring how reasoning-guided learning turns limited real-environment interactions into fast, reusable decision capabilities in JEV models.
+SystemOne-RSI explores how reasoning-guided learning converts limited interactions with real environments into fast task judgments. A reasoning model guides training and controller refinement; a task-adapted JEV model supplies judgments to an online observation, decision, and action loop.
 
-[View the published page](https://binary-husky.github.io/qwen-jev-rsi/) · [Edit the article](idea.pub.md)
+**Authors:** Qingxu Fu, Xuanfa Jin, Ziqian Chen, Zhaoyang Liu, Bolin Ding  
+**Organization:** Alibaba Token Foundry - Infra & Model RSI - EconML
 
-## View locally
+[Project page](https://binary-husky.github.io/SystemOne-RSI/) · [English page](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文页面](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Paper PDF](https://binary-husky.github.io/SystemOne-RSI/paper.pdf)
 
-Open `index.html` directly, or serve this directory:
+## Project contents
+
+The bilingual page presents the method, demonstrations in Zenless Zone Zero and Black Myth: Wukong, model and controller iteration results, and latency control. The latency section uses a swimlane diagram to explain staggered inference, independent decision and action workers, and execution receipts.
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Current publication source, including layout, text, translations, and interactions |
+| `paper.pdf` | Latest uploaded paper; maintained separately from the page |
+| `assets/` | Figures, video posters, and the asset manifest |
+| `scripts/figures/` | Editable figure generators |
+| `evidence/` | Supporting result summaries |
+| `docs/` | Editorial and revision notes |
+| `idea.pub.md` | Earlier block-based Markdown editing snapshot |
+| `scripts/sync_markdown.py` | Guarded synchronization of Markdown blocks into HTML |
+
+Figures and posters are served from this repository through GitHub Pages. Videos remain externally hosted and load only after the reader presses Play. The repository contains the research presentation and editing tools, not model weights or training code.
+
+## Preview locally
 
 ```bash
+git clone https://github.com/binary-husky/SystemOne-RSI.git
+cd SystemOne-RSI
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000. The page supports Chinese and English (`?lang=zh` / `?lang=en`), CDN-hosted figures, and interactive OODA explanations. Videos and supporting data use external public URLs and require network access.
+Open <http://localhost:8000>. Use `?lang=en` or `?lang=zh` to select a language. Images and videos require network access.
 
-## Edit the article
+## Edit the page
 
-The deployed HTML was refreshed from [the current CDN page](https://public.agent-matrix.com/publish/auto/rji-showcase-20261102/index.html) on 2026-11-09. The Markdown and synchronization baseline retain the earlier editing state; reconcile changed HTML blocks before applying further Markdown edits. The sync tool protects independently changed HTML blocks from overwrite.
+Treat `index.html` as the current publication source. Update Chinese prose and the corresponding English translation entries together. When changing a bilingual figure, regenerate both language assets and update the image and full-size links used by the language switch.
 
-`idea.pub.md` is the text-editing source. `index.html` preserves the page layout, CDN-hosted images, video references, interactions, and bilingual translations.
+The Markdown snapshot and synchronization baseline predate later direct HTML edits. Reconcile those edits before using the block synchronization workflow; do not regenerate the current page from an older snapshot.
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 scripts/sync_markdown.py          # preview Markdown changes
-python3 scripts/sync_markdown.py --apply  # apply only changed blocks
+python3 scripts/sync_markdown.py          # preview changes
+python3 scripts/sync_markdown.py --apply  # apply reviewed changes
 ```
 
-Keep the hidden `<!-- block:... -->` markers. Edit or add paragraphs inside a block; clear its content to remove the text. Adding or rearranging markers requires updating their HTML placement and baseline mapping. The sync script refuses to overwrite a block if the corresponding HTML was independently changed. Never regenerate the Markdown from an older HTML copy.
+Preserve the `<!-- block:... -->` markers. Adding or rearranging blocks also requires updating their HTML placement and baseline mapping. The synchronization tool refuses to overwrite independently changed HTML blocks.
 
-After syncing Chinese text, update the corresponding English entries in the inline `translations` object in `index.html`, then verify both language modes. Translation is not automatic. The baseline in `scripts/baseline.json` tracks the last synchronized blocks.
+Before publication, check both languages, image loading, mobile layout, and video loading after Play.
 
-## GitHub Pages
+## Regenerate figures
 
-This repository is a static site with `index.html` at its root. To publish it with GitHub Pages, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)**. The expected URL is https://binary-husky.github.io/qwen-jev-rsi/ once Pages is enabled and deployment succeeds.
+Generators live under `scripts/figures/`. The bilingual latency swimlane diagram can be regenerated with:
 
-## Scope
+```bash
+python3 scripts/figures/latency_control/draw_swimlanes.py
+```
 
-This repository contains the research presentation page and its editing tools. It does not include model weights or training code. Game imagery belongs to its respective owners; the page is a research presentation and does not represent an official page of the game or model providers.
+This writes Chinese and English SVG files alongside the generator. Copy the selected exports to `assets/` and update their references in `index.html`. Other generators have their own dependencies; the trajectory generator requires the archived HUD data and accepts `--hud-dir PATH --out PATH`.
 
-Images and video posters are hosted on public.agent-matrix.com. Video sources are assigned only after pressing Play. The Wukong chart includes wk-rsi-v1–wk-rsi-v4 and a separately identified 23.6-second historical proxy.
+Model display names are `wk-rsi-base`, `wk-rsi-v1` through `wk-rsi-v4`, and `zzz-rsi-base`, `zzz-rsi-v1` through `zzz-rsi-v3`. Controller configuration labels do not establish identical model weights. Preserve raw adapter identifiers and evidence paths. The stationary reference is separate from the model baseline.
 
-## Figure display names
+## Publish
 
-Display names use `wk-rsi-base`, `wk-rsi-v1` through `wk-rsi-v4`, and `zzz-rsi-base`, `zzz-rsi-v1`, `zzz-rsi-v2`. Adapter identifiers and archived evidence remain unchanged. The stationary reference is not a model base. ZZZ offline `source_snapshot` and online `s20` remain distinct protocols.
+GitHub Pages deploys from **`gh-pages` → `/ (root)`**. Keep `index.html`, its referenced assets, and `.nojekyll` at their current locations. The public site is:
 
-Editable generators are under `scripts/figures/`. Iteration diagrams use `v{k}` and `v{k+1}` for the current and next model; these are iteration variables. Run the iteration and duration scripts with Python (Matplotlib and Pillow for iteration figures). The ZZZ trajectory generator also requires seaborn and NumPy and accepts `--hud-dir PATH --out PATH`; its source HUD logs remain in the research evidence archive.
+<https://binary-husky.github.io/SystemOne-RSI/>
+
+Publish a new `paper.pdf` only when the paper itself is updated; page edits do not rebuild the PDF. Game imagery belongs to its respective owners. This is a research project page, not an official page of the games shown.
