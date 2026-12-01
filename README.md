@@ -1,47 +1,54 @@
-# SystemOne-RSI
+# System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice
 
-### External Muscle Memory for Language Model Agents
-
-**Qingxu Fu · Xuanfa Jin · Ziqian Chen · Zhaoyang Liu · Bolin Ding**  
+Qingxu Fu · Xuanfa Jin · Ziqian Chen · Zhaoyang Liu · Bolin Ding  
 Alibaba Token Foundry - Infra & Model RSI - EconML
 
-[**Project page**](https://binary-husky.github.io/SystemOne-RSI/) · [**Paper (arXiv PDF)**](https://arxiv.org/pdf/2611.26007) · [arXiv](https://arxiv.org/abs/2611.26007) · [English](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demos](https://binary-husky.github.io/SystemOne-RSI/?lang=en#demo)
+[Paper](https://arxiv.org/pdf/2611.26007) · [arXiv](https://arxiv.org/abs/2611.26007) · [Project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文介绍](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demonstrations](#demonstrations) · [Citation](#citation)
 
-SystemOne-RSI turns task knowledge and experience from real environments into fast visual judgments. A reasoning model guides targeted practice, writes control rules, and supplies training supervision. A task-adapted JEV model stores the learned distinctions in its parameters and returns structured judgments without generating a reasoning trace at each step. An Observe, Orient, Decide, Act (OODA) controller translates these judgments into actions.
+System-One Recursive Self-Improvement (System-One RSI) connects real-time visual decisions with reasoning-guided practice. An online Observe, Orient, Decide, Act (OODA) loop uses a 27B decision model to extract task-relevant features and a rule-based controller to select actions. Offline, reasoning agents analyze interaction trajectories, construct supervision, and refine the decision model or the control rules. Practice consolidates task knowledge and interaction experience into parameters that support rapid decisions without generating a reasoning trace at each step.
 
-The experiments study environments where interaction is costly and parallel simulation is impractical. Training uses collected interactions without expert operational demonstrations; task knowledge still comes from human descriptions and public material.
+This repository hosts the research presentation, figures, supporting result summaries, and figure-generation tools. Model weights and a complete training and evaluation implementation are not included.
 
-## Core results
+## Method
 
-| Study | Observed result |
-| --- | --- |
-| **Snake model adaptation** | Mean score increases from **1.30 to 7.35**; episodes scoring at least five increase from **10% to 75%**, with **20 episodes per version** under the same time-limited protocol. |
-| **Zenless Zone Zero model adaptation** | Wins increase from **2/5** for `zzz-rsi-base` to **5/5** for both adapted versions, with median decision-round latency near **230 ms**. |
-| **Black Myth: Wukong survival strategy** | Mean recorded duration increases from **160.9 s** for `wk-rsi-v3` to **260.5 s** for `wk-rsi-v4`, approximately **62%**, with five episodes per version under the later configuration. |
-| **Black Myth: Wukong offensive strategy** | `wk-rsi-v4` wins **10/15 episodes (66.7%)**, with mean winning-episode duration of **131 s**. |
-| **Zenless Zone Zero controller revision (showcase study)** | Across nine additional opponents, the two configurations produce **26 completions in 39 attempts**. On Amalgam, completed-episode mean time changes from **207.2 s to 190.8 s**; on Girtab, the revised controller completes both attempts after the earlier configuration completes neither. |
+[![Online OODA control and offline recursive improvement](assets/framework-5ef048de6f2d.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
 
-These are small-sample evaluations. Tables below distinguish model adaptation from controller revision and keep the Wukong experimental batches separate.
+The online loop converts observations into structured features and actions. The offline loop uses the resulting trajectories to identify errors, prepare training examples, and deploy an updated model. When errors arise from action rules, the reasoning agents can instead revise the controller and its questions.
 
-## How it works
+Training uses sequential environment interactions without expert action demonstrations. Human descriptions and public material provide prior task knowledge. [The project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method) illustrates the practice analogy and multi-agent workflow.
 
-[![Guided practice for humans and language models](assets/concept-en-e8befe5664e4.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
+## Results
 
-A reasoning model uses task knowledge to choose what the fast model should recognize and how the controller should respond. Interaction records supply examples for labeling and training. The updated model returns to the environment for another round of practice. When errors come from action rules, the controller and its questions can be revised; when visual judgments are insufficient, the JEV model can be trained on additional examples.
+| Environment and evaluation | Reference | Adapted version | Evaluation size |
+| --- | --- | --- | --- |
+| Snake · mean score | 1.30 | 7.35 | 20 episodes per version |
+| Zenless Zone Zero · completed episodes | 2/5 | 5/5 for both adapted versions | 5 episodes per version |
+| Zenless Zone Zero · median successful completion time | 261.2 s | 239.3 s (`zzz-rsi-v2`) | Successful episodes from the same evaluation |
+| Black Myth: Wukong · mean recorded survival duration | 160.9 s (`wk-rsi-v3`) | 260.5 s (`wk-rsi-v4`) | 5 episodes per version, later configuration |
+| Black Myth: Wukong · offensive win rate | 0/10 (`wk-rsi-base`) | 10/15, 66.7% (`wk-rsi-v4`) | Different evaluation batches |
 
-[![System-One RSI framework](assets/framework-5ef048de6f2d.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
+The evaluations use small samples. The Wukong survival comparison above uses the later configuration; the offensive endpoints come from batches with different controller settings. The full offensive sequence is therefore not a controlled model-only comparison.
 
-The online loop connects visual judgments to explicit action rules. The offline loop uses experience to improve those judgments and rules. [Read the method and multi-agent workflow →](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
+### Snake
 
-## Snake
+Under the same time-limited protocol, mean score increases from 1.30 to 7.35, and the proportion of episodes scoring at least five rises from 10% to 75%. Each version is evaluated over 20 episodes. Absolute scores are specific to this protocol.
 
-Under a fixed time-limited evaluation, the best adapted version raises mean score from **1.30 to 7.35**. The fraction of episodes scoring at least five rises from **10% to 75%**. Each version is evaluated over 20 episodes. These scores depend on this evaluation protocol and are not comparisons against other Snake benchmarks.
+### Zenless Zone Zero
 
-## Zenless Zone Zero
+The P2 configuration consists of Nekomata and Zhao, both at level 60. Each decision model is evaluated over five episodes. Both adapted versions complete all five episodes, with median decision-round latency near 230 ms.
 
-### Visual feature prediction
+| Model | Wins / episodes | Median successful completion (s) | Decision-round p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| `zzz-rsi-base` | 2/5 | 261.2 | 231.4 / 244.2 |
+| `zzz-rsi-v1` | 5/5 | 236.2 | 229.1 / 249.4 |
+| `zzz-rsi-v2` | 5/5 | 239.3 | 230.2 / 255.0 |
 
-Task adaptation improves attack-warning prediction on the shared 260-frame validation set:
+For `zzz-rsi-v2`, median successful completion time is 8.4% lower than the reference. Five unpaired episodes per version do not establish an ordering between `zzz-rsi-v1` and `zzz-rsi-v2`.
+
+<details>
+<summary>Visual feature prediction and episode trajectories</summary>
+
+On the common 260-frame validation set, task adaptation improves attack-warning prediction:
 
 | Metric | Base | `zzz-rsi-v2` |
 | --- | ---: | ---: |
@@ -49,25 +56,47 @@ Task adaptation improves attack-warning prediction on the shared 260-frame valid
 | Balanced accuracy | 44.52% | 77.98% |
 | Negative log-likelihood | 0.6799 | 0.4966 |
 
-Training and validation share source episodes, and this validation set was also used to select `zzz-rsi-v2`. These figures describe validation performance, not generalization to independent episodes.
+Training and validation share source episodes, and the validation set was also used to select `zzz-rsi-v2`. These figures describe validation performance, not generalization to independent episodes.
 
-### Model adaptation and real-time control
+The trajectories show combat progress and the three unfinished reference-model episodes.
 
-The P2 configuration uses Nekomata and Zhao, both at level 60. Each model is evaluated over five episodes. Completion-time medians include successful episodes only.
+![Opponent-health trajectories across fifteen ZZZ episodes](assets/opponent15-en-11b47ffbd286.svg)
 
-| Model | Wins / episodes | Median completion time (s) | Decision latency p50 / p95 (ms) |
+</details>
+
+### Black Myth: Wukong
+
+The survival strategy uses evasion without attacking. Under the later configuration, mean recorded duration increases by 99.6 seconds, approximately 62%.
+
+| Model | Episodes | Mean recorded duration (s) | Median recorded duration (s) |
 | --- | ---: | ---: | ---: |
-| `zzz-rsi-base` | 2/5 | 261.2 | 231.4 / 244.2 |
-| `zzz-rsi-v1` | 5/5 | 236.2 | 229.1 / 249.4 |
-| `zzz-rsi-v2` | 5/5 | 239.3 | 230.2 / 255.0 |
+| `wk-rsi-v3` | 5 | 160.9 | 166.7 |
+| `wk-rsi-v4` | 5 | 260.5 | 212.2 |
 
-Both adapted versions complete all five episodes while retaining a similar median decision latency. The median successful completion time changes from 261.2 s to 239.3 s for `zzz-rsi-v2`, a reduction of approximately 8.4%. Five unpaired episodes per configuration do not establish a difference between the two adapted versions. The trajectories show how each episode progresses, including the three unfinished baseline episodes.
+The offensive strategy combines evasion, attacks, and healing. `wk-rsi-v4` completes ten of fifteen episodes, with a mean winning-episode duration of 131 seconds.
 
-[![Opponent-health trajectories across fifteen ZZZ episodes](assets/opponent15-en-11b47ffbd286.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
+<details>
+<summary>Survival figure and offensive results by evaluation batch</summary>
 
-### Showcase study: controller revision across opponents
+The survival figure also includes earlier versions evaluated under a different configuration. The stationary reference is separate from the model baseline.
 
-This separate showcase study is not included in the current manuscript’s model-adaptation statistics. The revised controller changes the questions used to describe game state and the rule-based controller that select actions. In this comparison, `zzz-rsi-v2` and `zzz-rsi-v3` denote controller configurations; the comparison does not isolate a fixed-weight intervention.
+![Recorded duration under survival policies](assets/survival-en-ac1c1d2c964d.svg)
+
+| Batch | Model | Wins / episodes | Win rate | Mean winning-episode time (s) |
+| --- | --- | ---: | ---: | ---: |
+| 10-episode evaluation | `wk-rsi-base` | 0/10 | 0.0% | — |
+| 10-episode evaluation | `wk-rsi-v1` | 2/10 | 20.0% | 139.7 |
+| 10-episode evaluation | `wk-rsi-v2` | 3/10 | 30.0% | 122.4 |
+| Earlier 15-episode evaluation | `wk-rsi-v3` | 9/15 | 60.0% | 154 |
+| Earlier 15-episode evaluation | `wk-rsi-v4` | 10/15 | 66.7% | 131 |
+
+Controller settings differ between batches, and winning-episode means summarize different subsets of successful episodes.
+
+</details>
+
+## Showcase study: controller revision across opponents
+
+This separate showcase study is not included in the current manuscript’s model-adaptation statistics. The revised controller changes the questions used to describe game state and the rule-based controller that selects actions. In this comparison, `zzz-rsi-v2` and `zzz-rsi-v3` denote controller configurations; the comparison does not isolate a fixed-weight intervention.
 
 | Configuration | Amalgam | Butcher | Pompey | Priest | Sweeper | Girtab |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -80,102 +109,52 @@ A separate YeShiyuan comparison, outside the nine-opponent count, gives **242.7 
 
 [![Mean completion times under two controller configurations](assets/mean-en-f11becdda053.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
 
-## Black Myth: Wukong
-
-### Survival strategy
-
-This strategy focuses on evasion without attacking. The later evaluation compares `wk-rsi-v3` and `wk-rsi-v4` under the same configuration.
-
-| Model | Episodes | Mean recorded duration (s) | Median recorded duration (s) |
-| --- | ---: | ---: | ---: |
-| `wk-rsi-v3` | 5 | 160.9 | 166.7 |
-| `wk-rsi-v4` | 5 | 260.5 | 212.2 |
-
-The mean increases by **99.6 seconds**, approximately **62%**. The figure also includes earlier versions under a different configuration. The gray stationary reference is separate from the model baseline.
-
-[![Recorded duration under survival policies](assets/survival-en-ac1c1d2c964d.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#wukong)
-
-### Offensive strategy
-
-The offensive policy combines evasion, attacks, and healing. Results come from two batches with different controller settings.
-
-| Batch | Model | Wins / episodes | Win rate | Mean winning-episode time (s) |
-| --- | --- | ---: | ---: | ---: |
-| 10-episode evaluation | `wk-rsi-base` | 0/10 | 0.0% | — |
-| 10-episode evaluation | `wk-rsi-v1` | 2/10 | 20.0% | 139.7 |
-| 10-episode evaluation | `wk-rsi-v2` | 3/10 | 30.0% | 122.4 |
-| Earlier 15-episode evaluation | `wk-rsi-v3` | 9/15 | 60.0% | 154 |
-| Earlier 15-episode evaluation | `wk-rsi-v4` | 10/15 | 66.7% | 131 |
-
-`wk-rsi-v4` completes ten of fifteen episodes. Different batch settings and different subsets of successful episodes prevent interpreting the full table as a controlled model-only comparison.
-
-## Watch the agents
-
-| Environment | Demonstration |
-| --- | --- |
-| Zenless Zone Zero | [Base-model control](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-base-ep4-310-425-20261101.mp4) · [Adapted-model control](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-v1-ep3-2m-20261101.mp4) |
-| Black Myth: Wukong | [Survival strategy](https://public.agent-matrix.com/publish/auto/wukong-videos/wukong-v2-best-ep.mp4) · [Offensive strategy](https://public.agent-matrix.com/publish/auto/wukong-videos/win2case-trim-small.mp4) |
-
-The recordings illustrate behavior; the offensive recording is not assigned to a specific evaluated model. The [interactive project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en#demo) provides context and loads videos only after Play.
-
 ## Latency control
 
-Independent capture, inference, decision, and action workers keep the control loop running while model requests are pending. Inference workers start at staggered times and read fresh frames at their own start time. Bounded queues limit accumulated work; execution receipts measure when actions actually finish.
+Frame capture, inference, policy decisions, and action execution run independently. Staggered inference workers read fresh frames at their own start times; bounded queues limit accumulated work, and execution receipts record when actions finish.
 
-[![Swimlane diagram for staggered inference and independent execution](assets/latency-swimlanes-en-ae1f78ba5664.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#latency-control)
+![Staggered inference and independent action execution](assets/latency-swimlanes-en-ae1f78ba5664.svg)
 
-For similarly timed replicas, three workers can ideally deliver results about **L/3** apart while each inference still takes about **L**. This is a scheduling illustration, not a measured threefold reduction in response latency. Available inference capacity determines whether concurrency improves update frequency.
+With sufficient serving capacity and similarly timed replicas, three workers can ideally return results about L/3 apart while each inference still takes about L. The diagram illustrates scheduling; it does not report a measured threefold reduction in response latency.
 
-## Paper and research materials
+## Demonstrations
 
-**System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice**  
-Qingxu Fu, Xuanfa Jin, Ziqian Chen, Zhaoyang Liu, Bolin Ding  
-*arXiv:2611.26007 (2026).*
-
-The current manuscript studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. It develops the online OODA and offline improvement loops, describes task-relevant feature states as the interface to a rule-based controller, and evaluates learning from sequential interactions without expert action demonstrations. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
-
-Read the paper on [arXiv](https://arxiv.org/abs/2611.26007) or open the [PDF](https://arxiv.org/pdf/2611.26007). The repository’s `paper.pdf` is an earlier archived draft; use the arXiv link for the paper.
-
-| Material | Link |
+| Environment | Videos |
 | --- | --- |
+| Zenless Zone Zero | [Base model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-base-ep4-310-425-20261101.mp4) · [Adapted model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-v1-ep3-2m-20261101.mp4) |
+| Black Myth: Wukong | [Survival strategy](https://public.agent-matrix.com/publish/auto/wukong-videos/wukong-v2-best-ep.mp4) · [Offensive strategy](https://public.agent-matrix.com/publish/auto/wukong-videos/win2case-trim-small.mp4) |
+
+The recordings illustrate behavior; the offensive recording is not assigned to a specific evaluated model. The [interactive project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en#demo) provides video context and playback controls.
+
+## Research materials
+
+The current manuscript is available on [arXiv](https://arxiv.org/abs/2611.26007). It studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
+
+| Resource | Location |
+| --- | --- |
+| Current paper | [arXiv PDF](https://arxiv.org/pdf/2611.26007) |
 | Bilingual research presentation | [Project page](https://binary-husky.github.io/SystemOne-RSI/) |
-| Paper | [arXiv abstract](https://arxiv.org/abs/2611.26007) · [PDF](https://arxiv.org/pdf/2611.26007) |
-| Model-adaptation demonstrations | [Base model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-base-ep4-310-425-20261101.mp4) · [Fine-tuned model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-v1-ep3-2m-20261101.mp4) |
 | Editable figure generators | [scripts/figures/](scripts/figures/) |
 | Supporting result summaries | [evidence/](evidence/) |
 | Editorial notes | [docs/](docs/) |
+| Earlier public paper draft | [paper.pdf](paper.pdf), archived; use arXiv for the current paper |
 
-Cite the paper:
+### Repository guide
 
-```bibtex
-@misc{fu2026systemone,
-  title = {System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice},
-  author = {Fu, Qingxu and Jin, Xuanfa and Chen, Ziqian and Liu, Zhaoyang and Ding, Bolin},
-  year = {2026},
-  eprint = {2611.26007},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2611.26007}
-}
-```
-
-## Repository guide
-
-This repository contains the research presentation, an earlier paper draft, figures, and editing tools. It does not contain model weights or a complete training and evaluation package.
-
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| `index.html` | Current project-page source, translations, layout, and interactions |
+| `index.html` | Project-page content, translations, and interactions |
 | `assets/` | Figures, video posters, and asset manifest |
-| `scripts/figures/` | Editable figure generators |
-| `paper.pdf` | Earlier public paper draft, updated separately from the page |
+| `scripts/figures/` | Figure-generation scripts |
 | `evidence/` | Supporting result summaries |
-| `idea.pub.md` | Earlier block-based Markdown editing snapshot |
+| `paper.pdf` | Earlier paper draft, maintained separately from the page |
+| `idea.pub.md` | Historical Markdown editing snapshot |
 | `scripts/sync_markdown.py` | Guarded synchronization of Markdown blocks into HTML |
 
 <details>
 <summary>Preview, edit, and publish the project page</summary>
 
-## Preview locally
+#### Preview locally
 
 ```bash
 git clone https://github.com/binary-husky/SystemOne-RSI.git
@@ -185,7 +164,7 @@ python3 -m http.server 8000
 
 Open <http://localhost:8000>. Use `?lang=en` or `?lang=zh` to select a language. Images and videos require network access.
 
-## Edit the page
+#### Edit the page
 
 Treat `index.html` as the current publication source. Update Chinese prose and the corresponding English translation entries together. When changing a bilingual figure, regenerate both language assets and update the image and full-size links used by the language switch.
 
@@ -201,7 +180,7 @@ Preserve the `<!-- block:... -->` markers. Adding or rearranging blocks also req
 
 Before publication, check both languages, image loading, mobile layout, and video loading after Play.
 
-## Regenerate figures
+#### Regenerate figures
 
 Generators live under `scripts/figures/`. The bilingual latency swimlane diagram can be regenerated with:
 
@@ -213,7 +192,7 @@ This writes Chinese and English SVG files alongside the generator. Copy the sele
 
 Model display names are `wk-rsi-base`, `wk-rsi-v1` through `wk-rsi-v4`, and `zzz-rsi-base`, `zzz-rsi-v1` through `zzz-rsi-v3`. Controller configuration labels do not establish identical model weights. Preserve raw adapter identifiers and evidence paths. The stationary reference is separate from the model baseline.
 
-## Publish
+#### Publish
 
 GitHub Pages deploys from **`gh-pages` → `/ (root)`**. Keep `index.html`, its referenced assets, and `.nojekyll` at their current locations. The public site is:
 
@@ -222,3 +201,16 @@ GitHub Pages deploys from **`gh-pages` → `/ (root)`**. Keep `index.html`, its 
 Publish a new `paper.pdf` only when the paper itself is updated; page edits do not rebuild the PDF. Game imagery belongs to its respective owners. This is a research project page, not an official page of the games shown.
 
 </details>
+
+## Citation
+
+```bibtex
+@misc{fu2026systemone,
+  title = {System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice},
+  author = {Fu, Qingxu and Jin, Xuanfa and Chen, Ziqian and Liu, Zhaoyang and Ding, Bolin},
+  year = {2026},
+  eprint = {2611.26007},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2611.26007}
+}
+```
