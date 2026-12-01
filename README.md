@@ -13,6 +13,8 @@ The experiments study environments where interaction is costly and parallel simu
 
 ## Core results
 
+[Explore the bilingual results overview](https://binary-husky.github.io/SystemOne-RSI/?lang=en#core-results) · [Paper materials on the project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en#paper-materials)
+
 | Study | Observed result |
 | --- | --- |
 | **Snake model adaptation** | Mean score increases from **1.30 to 7.35**; episodes scoring at least five increase from **10% to 75%**, with **20 episodes per version** under the same time-limited protocol. |
