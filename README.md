@@ -5,15 +5,13 @@
 **Qingxu Fu · Xuanfa Jin · Ziqian Chen · Zhaoyang Liu · Bolin Ding**  
 Alibaba Token Foundry - Infra & Model RSI - EconML
 
-[**Project page**](https://binary-husky.github.io/SystemOne-RSI/) · [**Earlier paper draft (PDF)**](https://binary-husky.github.io/SystemOne-RSI/paper.pdf) · [English](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demos](https://binary-husky.github.io/SystemOne-RSI/?lang=en#demo)
+[**Project page**](https://binary-husky.github.io/SystemOne-RSI/) · [**Paper (arXiv PDF)**](https://arxiv.org/pdf/2611.26007) · [arXiv](https://arxiv.org/abs/2611.26007) · [English](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demos](https://binary-husky.github.io/SystemOne-RSI/?lang=en#demo)
 
 SystemOne-RSI turns task knowledge and experience from real environments into fast visual judgments. A reasoning model guides targeted practice, writes control rules, and supplies training supervision. A task-adapted JEV model stores the learned distinctions in its parameters and returns structured judgments without generating a reasoning trace at each step. An Observe, Orient, Decide, Act (OODA) controller translates these judgments into actions.
 
 The experiments study environments where interaction is costly and parallel simulation is impractical. Training uses collected interactions without expert operational demonstrations; task knowledge still comes from human descriptions and public material.
 
 ## Core results
-
-[Explore the bilingual results overview](https://binary-husky.github.io/SystemOne-RSI/?lang=en#core-results) · [Paper materials on the project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en#paper-materials)
 
 | Study | Observed result |
 | --- | --- |
@@ -132,30 +130,31 @@ For similarly timed replicas, three workers can ideally deliver results about **
 
 **System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice**  
 Qingxu Fu, Xuanfa Jin, Ziqian Chen, Zhaoyang Liu, Bolin Ding  
-*Preprint in preparation (2026).*
+*arXiv:2611.26007 (2026).*
 
 The current manuscript studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. It develops the online OODA and offline improvement loops, describes task-relevant feature states as the interface to a rule-based controller, and evaluates learning from sequential interactions without expert action demonstrations. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
 
-The manuscript is still being revised and has no arXiv identifier. The [PDF currently in this repository](paper.pdf) is an **earlier public draft**, with figures and wording superseded by the current manuscript. It predates the latest title, Snake results, and manuscript revisions summarized here. The current manuscript PDF and LaTeX source are not yet available through a public release.
+Read the paper on [arXiv](https://arxiv.org/abs/2611.26007) or open the [PDF](https://arxiv.org/pdf/2611.26007). The repository’s `paper.pdf` is an earlier archived draft; use the arXiv link for the paper.
 
 | Material | Link |
 | --- | --- |
 | Bilingual research presentation | [Project page](https://binary-husky.github.io/SystemOne-RSI/) |
-| Earlier public paper draft | [Read PDF](https://binary-husky.github.io/SystemOne-RSI/paper.pdf) · [Repository file](paper.pdf) |
+| Paper | [arXiv abstract](https://arxiv.org/abs/2611.26007) · [PDF](https://arxiv.org/pdf/2611.26007) |
 | Model-adaptation demonstrations | [Base model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-base-ep4-310-425-20261101.mp4) · [Fine-tuned model](https://public.agent-matrix.com/publish/auto/jev-v2/ooda-v1-ep3-2m-20261101.mp4) |
 | Editable figure generators | [scripts/figures/](scripts/figures/) |
 | Supporting result summaries | [evidence/](evidence/) |
 | Editorial notes | [docs/](docs/) |
 
-For a reference to the current work before an arXiv release:
+Cite the paper:
 
 ```bibtex
 @misc{fu2026systemone,
   title = {System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice},
   author = {Fu, Qingxu and Jin, Xuanfa and Chen, Ziqian and Liu, Zhaoyang and Ding, Bolin},
   year = {2026},
-  note = {Preprint in preparation},
-  url = {https://github.com/binary-husky/SystemOne-RSI}
+  eprint = {2611.26007},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2611.26007}
 }
 ```
 
