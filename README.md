@@ -3,7 +3,7 @@
 Qingxu Fu · Xuanfa Jin · Ziqian Chen · Zhaoyang Liu · Bolin Ding  
 Alibaba Token Foundry - Infra & Model RSI - EconML
 
-[Paper](https://arxiv.org/pdf/2611.26007) · [arXiv](https://arxiv.org/abs/2611.26007) · [Project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文介绍](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demonstrations](#demonstrations) · [Citation](#citation)
+[Paper](https://arxiv.org/pdf/2611.26007v2) · [arXiv](https://arxiv.org/abs/2611.26007v2) · [Project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文介绍](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demonstrations](#demonstrations) · [Citation](#citation)
 
 System-One Recursive Self-Improvement (System-One RSI) connects real-time visual decisions with reasoning-guided practice. An online Observe, Orient, Decide, Act (OODA) loop uses a 27B decision model to extract task-relevant features and a rule-based controller to select actions. Offline, reasoning agents analyze interaction trajectories, construct supervision, and refine the decision model or the control rules. Practice consolidates task knowledge and interaction experience into parameters that support rapid decisions without generating a reasoning trace at each step.
 
@@ -128,11 +128,11 @@ The recordings illustrate behavior; the offensive recording is not assigned to a
 
 ## Research materials
 
-The current manuscript is available on [arXiv](https://arxiv.org/abs/2611.26007). It studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
+The current manuscript is available as an [arXiv preprint (v2, 27 November 2026)](https://arxiv.org/abs/2611.26007v2). It studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
 
 | Resource | Location |
 | --- | --- |
-| Current paper | [arXiv PDF](https://arxiv.org/pdf/2611.26007) |
+| Current paper | [arXiv preprint v2](https://arxiv.org/abs/2611.26007v2) · [PDF](https://arxiv.org/pdf/2611.26007v2) |
 | Bilingual research presentation | [Project page](https://binary-husky.github.io/SystemOne-RSI/) |
 | Editable figure generators | [scripts/figures/](scripts/figures/) |
 | Supporting result summaries | [evidence/](evidence/) |
