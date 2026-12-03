@@ -41,9 +41,9 @@ table{border-top:2px solid #59616c;border-bottom:2px solid #59616c}th,td{border:
 </div>
 <nav class="contents" aria-label="文章目录"><a href="#background">研究问题</a><a href="#method">方法</a><a href="#demo">演示</a><a href="#evidence">Zenless Zone Zero 结果</a><a href="#wukong">Black Myth: Wukong 实验</a><a href="#latency-control">延迟控制</a><a href="#limitations">讨论</a></nav>
 </header>
-<figure class="lead-figure">
-<a href="#wukong" aria-label="跳到真实环境演示视频"><img src="https://binary-husky.github.io/SystemOne-RSI/assets/image-8a779b2b9ca5b792.jpg" width="1920" height="1080" fetchpriority="high" alt="Black Myth: Wukong — Guangzhi amid a burst of flame, original recording frame at 370 seconds"></a>
-<!-- edit:b009:start --><figcaption>图 1 真实环境中的快速响应</figcaption><p class="figure-explanation">实验场景为《黑神话·悟空》（Black Myth: Wukong）。System-One RSI 利用极少量数据构建高频响应策略，支持亚秒级 OODA 决策。</p><!-- edit:b009:end -->
+<figure class="lead-figure gif-hero" style="max-width:900px">
+<a href="#demo" aria-label="跳到真实环境演示视频"><img id="hero-gif" src="https://binary-husky.github.io/SystemOne-RSI/assets/systemone-rsi-demo-zh-5fddb03979e4.gif" width="960" height="310" fetchpriority="high" alt="System-One RSI 在《绝区零》与《黑神话·悟空》中的实时决策演示"></a>
+<!-- edit:b009:start --><figcaption>图 1 真实环境中的实时决策演示</figcaption><p class="figure-explanation">左侧为《绝区零》，右侧为《黑神话·悟空》。两段画面展示 System-One RSI 在真实游戏环境中以亚秒级 OODA 回路持续决策。</p><!-- edit:b009:end -->
 </figure>
 <section id="background">
 <!-- edit:b010:start --><h2><span class="section-number">1</span>研究问题</h2><!-- edit:b010:end -->
@@ -208,6 +208,7 @@ Object.assign(translations,{"2026 年 12 月 3 日": "December 3, 2026", "arXiv 
 Object.assign(translations,{"任务适配需要提高判断准确率，并控制决策延迟。表 1 汇总验证准确率，表 2 汇总在线表现与决策延迟，便于比较。": "Task adaptation needs to improve judgment accuracy while controlling decision latency. Table 1 summarizes validation accuracy, and Table 2 summarizes online outcomes and decision latency for comparison.", "图 2 下半部分展开在线 OODA 回路。单个决策周期的耗时预算随任务而定，通常约为 280 ms。": "The lower half of Figure 2 expands the online OODA loop. The latency budget for one decision cycle is task-dependent and typically about 280 ms.", "视频 4。展示以进攻为目标的策略，受击预测与规则控制器协同决定闪避、攻击与重击。": "Video 4. The offensive policy uses impact prediction and the rule-based controller to decide dodges, attacks, and heavy attacks.", "迁移时可能需要修改提示词与控制规则，并采集新数据。": "Transfer may require revised prompts and control rules, along with new data."});
 Object.assign(translations,{"当瓶颈来自行动规则时，系统调整提示词与控制规则。任务判断不足时，则利用交互样本训练 JEV。": "When action rules limit performance, the system adjusts prompts and control rules. When task judgment is insufficient, it trains JEV on interaction samples.", "规划与协调智能体分配任务，并根据反馈调整优化方向。左侧智能体采集交互，修改提示词和控制规则。右侧智能体标注样本、训练 JEV，再将模型部署到在线回路。紫色虚线表示协调与反馈，实线表示数据流和部署。": "Planning and coordination agents assign tasks and adjust optimization based on feedback. Agents on the left collect interactions and refine prompts and control rules. Agents on the right label samples, train JEV, and deploy it. Purple dashed lines show coordination and feedback; solid lines show data flow and deployment."});
 Object.assign(translations,{"OODA 策略便于修改和迁移。控制规则明确描述判断与动作之间的关系。角色切换等任务变化通常只需调整部分规则，不必重新训练模型。": "OODA policies are easy to modify and transfer. Control rules explicitly describe the relationship between judgments and actions. Changes such as switching characters often require only partial rule adjustments rather than retraining.", "系统可固定 JEV 参数，集中修改控制规则；也可固定控制规则，训练 JEV。": "The system can hold JEV parameters fixed while refining control rules, or hold the rules fixed while training JEV."});
+Object.assign(translations,{"图 1 真实环境中的实时决策演示": "Figure 1. Real-time decision demonstrations in live environments.", "左侧为《绝区零》，右侧为《黑神话·悟空》。两段画面展示 System-One RSI 在真实游戏环境中以亚秒级 OODA 回路持续决策。": "Left: Zenless Zone Zero. Right: Black Myth: Wukong. Both clips show System-One RSI making continuous decisions through a subsecond OODA loop in live game environments."});
 const textEntries=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
@@ -247,6 +248,8 @@ const metricAssets={"opponent15": {"zh": "https://binary-husky.github.io/SystemO
 const trajectory=document.querySelector("#boss15-overview");if(trajectory){trajectory.querySelector("img").src=metricAssets.opponent15[currentLanguage];trajectory.querySelectorAll("a").forEach(a=>a.href=metricAssets.opponent15[currentLanguage]);}const survival=document.querySelector("#survival-chart");if(survival)survival.src=metricAssets.survival[currentLanguage];
 
 const conceptFigure=document.querySelector("#rsi-concept");if(conceptFigure){const urls={"zh": "https://binary-husky.github.io/SystemOne-RSI/assets/concept-zh-b7a47c6e080f.svg", "en": "https://binary-husky.github.io/SystemOne-RSI/assets/concept-en-7e0ce925f860.svg"};conceptFigure.querySelector("img").src=urls[currentLanguage];conceptFigure.querySelectorAll("a").forEach(a=>a.href=urls[currentLanguage]);}
+
+const heroGif=document.querySelector('#hero-gif');if(heroGif){const heroUrls={"zh":"https://binary-husky.github.io/SystemOne-RSI/assets/systemone-rsi-demo-zh-5fddb03979e4.gif","en":"https://binary-husky.github.io/SystemOne-RSI/assets/systemone-rsi-demo-en-205b8d51adcd.gif"};heroGif.src=heroUrls[currentLanguage];}
 
 const meanChart=document.querySelector('#zzz-mean-chart img');if(meanChart){const chartUrls={"zh": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-zh-3be0864b8a36.svg", "en": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-en-2ce6df33ee81.svg"};meanChart.src=chartUrls[currentLanguage];meanChart.parentElement.href=chartUrls[currentLanguage];}
 

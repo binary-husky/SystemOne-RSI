@@ -5,6 +5,16 @@ Alibaba Token Foundry - Infra & Model RSI - EconML
 
 [Paper](https://arxiv.org/pdf/2611.26007v2) · [arXiv](https://arxiv.org/abs/2611.26007v2) · [Project page](https://binary-husky.github.io/SystemOne-RSI/?lang=en) · [中文介绍](https://binary-husky.github.io/SystemOne-RSI/?lang=zh) · [Demonstrations](#demonstrations) · [Citation](#citation)
 
+<p align="center">
+  <strong>中文演示 / Chinese demo</strong><br>
+  <img src="assets/systemone-rsi-demo-zh-5fddb03979e4.gif" alt="System-One RSI 在《绝区零》与《黑神话·悟空》中的实时决策演示" width="900">
+</p>
+
+<p align="center">
+  <strong>English demo</strong><br>
+  <img src="assets/systemone-rsi-demo-en-205b8d51adcd.gif" alt="System-One RSI real-time decisions in Zenless Zone Zero and Black Myth: Wukong" width="900">
+</p>
+
 System-One Recursive Self-Improvement (System-One RSI) connects real-time visual decisions with reasoning-guided practice. An online Observe, Orient, Decide, Act (OODA) loop uses a 27B decision model to extract task-relevant features and a rule-based controller to select actions. Offline, reasoning agents analyze interaction trajectories, construct supervision, and refine the decision model or the control rules. Practice consolidates task knowledge and interaction experience into parameters that support rapid decisions without generating a reasoning trace at each step.
 
 This repository hosts the research presentation, figures, supporting result summaries, and figure-generation tools. Model weights and a complete training and evaluation implementation are not included.
