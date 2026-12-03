@@ -43,6 +43,15 @@ The evaluations use small samples. The Wukong survival comparison above uses the
 
 Under the same time-limited protocol, mean score increases from 1.30 to 7.35, and the proportion of episodes scoring at least five rises from 10% to 75%. Each version is evaluated over 20 episodes. Absolute scores are specific to this protocol.
 
+| Version | Mean | Median | Maximum | Episodes with score ≥ 5 | Mean length (steps) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `snake-rsi-base` | 1.30 | 0.5 | 5 | 2/20 | N/A |
+| `snake-rsi-v1` | 4.65 | 3.5 | 12 | 7/20 | 230 |
+| `snake-rsi-v2` | 3.95 | 3.0 | 15 | 6/20 | 185 |
+| `snake-rsi-v3` | 7.35 | 7.5 | 13 | 15/20 | N/A |
+
+`snake-rsi-v1` and `snake-rsi-v2` are reevaluations; N/A indicates an unreported value.
+
 ### Zenless Zone Zero
 
 The P2 configuration consists of Nekomata and Zhao, both at level 60. Each decision model is evaluated over five episodes. Both adapted versions complete all five episodes, with median decision-round latency near 230 ms.
