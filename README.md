@@ -11,7 +11,7 @@ This repository hosts the research presentation, figures, supporting result summ
 
 ## Method
 
-[![Online OODA control and offline recursive improvement](assets/framework-470f97987f29.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
+[![Online OODA control and offline recursive improvement](assets/framework-paper-1ba8ec750d62.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
 
 The online loop converts observations into structured features and actions. The offline loop uses the resulting trajectories to identify errors, prepare training examples, and deploy an updated model. When errors arise from action rules, the reasoning agents can instead revise the controller and its questions.
 
@@ -107,7 +107,7 @@ Values are mean completion times in seconds, calculated only from completed epis
 
 A separate YeShiyuan comparison, outside the nine-opponent count, gives **242.7 s** over five `zzz-rsi-v2` completions and **159.3 s** over three `zzz-rsi-v3` completions.
 
-[![Mean completion times under two decision-model versions](assets/mean-en-f11becdda053.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
+[![Mean completion times under two decision-model versions](assets/mean-en-2ce6df33ee81.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
 
 ## Latency control
 

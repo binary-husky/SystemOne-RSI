@@ -11,6 +11,10 @@
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/framework-470f97987f29.svg",
     "bytes": 75230
   },
+  "framework-paper-1ba8ec750d62.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/framework-paper-1ba8ec750d62.svg",
+    "bytes": 229214
+  },
   "image-31926d01c0c9fd14.png": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-31926d01c0c9fd14.png",
     "bytes": 679771
@@ -87,9 +91,17 @@
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/latency-swimlanes-zh-ade36582fd63.svg",
     "bytes": 11303
   },
+  "mean-en-2ce6df33ee81.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-en-2ce6df33ee81.svg",
+    "bytes": 15734
+  },
   "mean-en-f11becdda053.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-en-f11becdda053.svg",
     "bytes": 4402
+  },
+  "mean-zh-3be0864b8a36.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-zh-3be0864b8a36.svg",
+    "bytes": 15715
   },
   "mean-zh-9813decb1811.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-zh-9813decb1811.svg",
@@ -98,6 +110,10 @@
   "multiagent-27304b58f988.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/multiagent-27304b58f988.svg",
     "bytes": 39672
+  },
+  "multiagent-paper-9ee6a9062508.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/multiagent-paper-9ee6a9062508.svg",
+    "bytes": 139514
   },
   "opponent15-en-11b47ffbd286.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/opponent15-en-11b47ffbd286.svg",
