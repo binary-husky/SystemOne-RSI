@@ -11,7 +11,7 @@ This repository hosts the research presentation, figures, supporting result summ
 
 ## Method
 
-[![Online OODA control and offline recursive improvement](assets/framework-5ef048de6f2d.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
+[![Online OODA control and offline recursive improvement](assets/framework-470f97987f29.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#method)
 
 The online loop converts observations into structured features and actions. The offline loop uses the resulting trajectories to identify errors, prepare training examples, and deploy an updated model. When errors arise from action rules, the reasoning agents can instead revise the controller and its questions.
 
@@ -37,11 +37,11 @@ Under the same time-limited protocol, mean score increases from 1.30 to 7.35, an
 
 The P2 configuration consists of Nekomata and Zhao, both at level 60. Each decision model is evaluated over five episodes. Both adapted versions complete all five episodes, with median decision-round latency near 230 ms.
 
-| Model | Wins / episodes | Median successful completion (s) | Decision-round p50 / p95 (ms) |
-| --- | ---: | ---: | ---: |
-| `zzz-rsi-base` | 2/5 | 261.2 | 231.4 / 244.2 |
-| `zzz-rsi-v1` | 5/5 | 236.2 | 229.1 / 249.4 |
-| `zzz-rsi-v2` | 5/5 | 239.3 | 230.2 / 255.0 |
+| Model | Wins / episodes | Median successful completion (s) | Median time to 50% imbalance (s) | Decision-round p50 / p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| `zzz-rsi-base` | 2/5 | 261.2 | 167.0 | 231.4 / 244.2 |
+| `zzz-rsi-v1` | 5/5 | 236.2 | 26.0 | 229.1 / 249.4 |
+| `zzz-rsi-v2` | 5/5 | 239.3 | 29.7 | 230.2 / 255.0 |
 
 For `zzz-rsi-v2`, median successful completion time is 8.4% lower than the reference. Five unpaired episodes per version do not establish an ordering between `zzz-rsi-v1` and `zzz-rsi-v2`.
 
@@ -50,11 +50,11 @@ For `zzz-rsi-v2`, median successful completion time is 8.4% lower than the refer
 
 On the common 260-frame validation set, task adaptation improves attack-warning prediction:
 
-| Metric | Base | `zzz-rsi-v2` |
-| --- | ---: | ---: |
-| Top-1 accuracy | 63.85% | 81.15% |
-| Balanced accuracy | 44.52% | 77.98% |
-| Negative log-likelihood | 0.6799 | 0.4966 |
+| Model | Top-1 accuracy | Balanced accuracy | Negative log-likelihood |
+| --- | ---: | ---: | ---: |
+| `zzz-rsi-base` | 63.85% | 44.52% | 0.6799 |
+| `zzz-rsi-v1` | 79.23% | 74.87% | 0.4565 |
+| `zzz-rsi-v2` | 81.15% | 77.98% | 0.4966 |
 
 Training and validation share source episodes, and the validation set was also used to select `zzz-rsi-v2`. These figures describe validation performance, not generalization to independent episodes.
 
@@ -94,20 +94,20 @@ Controller settings differ between batches, and winning-episode means summarize 
 
 </details>
 
-## Showcase study: controller revision across opponents
+## Transfer OODA policy across ZZZ opponents
 
-This separate showcase study is not included in the current manuscript’s model-adaptation statistics. The revised controller changes the questions used to describe game state and the rule-based controller that selects actions. In this comparison, `zzz-rsi-v2` and `zzz-rsi-v3` denote controller configurations; the comparison does not isolate a fixed-weight intervention.
+Section 4.4 and Figure 12 of the paper evaluate the ZZZ controller used for YeShiyuan on nine additional opponents under the P2 team configuration. Controller rules remain fixed across levels and decision-model versions; `zzz-rsi-v2` and `zzz-rsi-v3` identify the decision-model versions used by the shared controller. The evaluation comprises 39 attempts, 26 of which complete the task. These results are not part of the five-episode model-adaptation statistics in Section 4.3.
 
-| Configuration | Amalgam | Butcher | Pompey | Priest | Sweeper | Girtab |
+| Decision-model version | Amalgam | Butcher | Pompey | Priest | Sweeper | Girtab |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | `zzz-rsi-v2` | 207.2 | 214.0 | 245.0 | 309.0 | 278.0 | Failed |
 | `zzz-rsi-v3` | 190.8 | 163.0 | 194.0 | 293.0 | 242.0 | 243.0 |
 
-Values are mean completion times in seconds, calculated only from completed episodes. Sample sizes differ by opponent. Amalgam has five completions per configuration, with overlapping time ranges. Priest has one completion and one unfinished attempt per configuration. Girtab changes from two unfinished attempts to two completions in 257 and 229 seconds.
+Values are mean completion times in seconds, calculated only from completed episodes. Sample sizes differ by opponent. Amalgam has five completions per configuration, with overlapping time ranges. Priest has one completion and one unfinished attempt per configuration. Girtab changes from two unfinished attempts to two completions in 257 and 229 seconds. Hunter, Twins, and Bringer have no completed episodes in this evaluation.
 
-A separate YeShiyuan comparison, outside the nine-opponent count, gives **242.7 s** over five earlier-configuration completions and **159.3 s** over three revised-configuration completions.
+A separate YeShiyuan comparison, outside the nine-opponent count, gives **242.7 s** over five `zzz-rsi-v2` completions and **159.3 s** over three `zzz-rsi-v3` completions.
 
-[![Mean completion times under two controller configurations](assets/mean-en-f11becdda053.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
+[![Mean completion times under two decision-model versions](assets/mean-en-f11becdda053.svg)](https://binary-husky.github.io/SystemOne-RSI/?lang=en#evidence)
 
 ## Latency control
 
@@ -128,7 +128,7 @@ The recordings illustrate behavior; the offensive recording is not assigned to a
 
 ## Research materials
 
-The current manuscript is available as an [arXiv preprint (v2, 27 November 2026)](https://arxiv.org/abs/2611.26007v2). It studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent controller study on the showcase page is separate material and is not merged into these manuscript statistics.
+The current manuscript is available as an [arXiv preprint (v2, 27 November 2026)](https://arxiv.org/abs/2611.26007v2). It studies a 27B decision model in Snake, Zenless Zone Zero, and Black Myth: Wukong. The main model-adaptation studies keep the controller fixed within their comparison settings; the cross-opponent transfer study appears in Section 4.4 and Figure 12.
 
 | Resource | Location |
 | --- | --- |

@@ -1,7 +1,23 @@
 {
-  "image-8a779b2b9ca5b792.jpg": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-8a779b2b9ca5b792.jpg",
-    "bytes": 843875
+  "concept-en-7e0ce925f860.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/concept-en-7e0ce925f860.svg",
+    "bytes": 10993
+  },
+  "concept-zh-b7a47c6e080f.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/concept-zh-b7a47c6e080f.svg",
+    "bytes": 10573
+  },
+  "framework-470f97987f29.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/framework-470f97987f29.svg",
+    "bytes": 75230
+  },
+  "image-31926d01c0c9fd14.png": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-31926d01c0c9fd14.png",
+    "bytes": 679771
+  },
+  "image-43e5097ac59076a1.jpg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-43e5097ac59076a1.jpg",
+    "bytes": 66576
   },
   "image-6c070a9e68d14eab.jpg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-6c070a9e68d14eab.jpg",
@@ -11,13 +27,25 @@
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-7ff9d7390c844b97.svg",
     "bytes": 39678
   },
-  "image-c3551ee8c2953934.jpg": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-c3551ee8c2953934.jpg",
-    "bytes": 68549
+  "image-83ad5fd5395e248c.png": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-83ad5fd5395e248c.png",
+    "bytes": 699899
+  },
+  "image-8a779b2b9ca5b792.jpg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-8a779b2b9ca5b792.jpg",
+    "bytes": 843875
   },
   "image-9196f123f3e489e7.jpg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-9196f123f3e489e7.jpg",
     "bytes": 69881
+  },
+  "image-a1b6d74eddb96aa1.png": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-a1b6d74eddb96aa1.png",
+    "bytes": 718063
+  },
+  "image-a44978987f98627d.jpg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-a44978987f98627d.jpg",
+    "bytes": 74227
   },
   "image-adfa0c9dec974c83.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-adfa0c9dec974c83.svg",
@@ -27,36 +55,72 @@
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-bb59338f6f2cf18d.svg",
     "bytes": 115139
   },
-  "image-a44978987f98627d.jpg": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-a44978987f98627d.jpg",
-    "bytes": 74227
+  "image-c3551ee8c2953934.jpg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-c3551ee8c2953934.jpg",
+    "bytes": 68549
   },
-  "image-43e5097ac59076a1.jpg": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-43e5097ac59076a1.jpg",
-    "bytes": 66576
+  "image-d0a79d5688a3832f.png": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-d0a79d5688a3832f.png",
+    "bytes": 761083
   },
   "image-da699061a88de80c.jpg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-da699061a88de80c.jpg",
     "bytes": 580392
   },
+  "image-dd227db8d2c25030.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-dd227db8d2c25030.svg",
+    "bytes": 11
+  },
   "image-e1dcf4585770ebdf.svg": {
     "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-e1dcf4585770ebdf.svg",
     "bytes": 612329
   },
-  "image-a1b6d74eddb96aa1.png": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-a1b6d74eddb96aa1.png",
-    "bytes": 718063
+  "jev_iteration-58c22e25690e.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/jev_iteration-58c22e25690e.svg",
+    "bytes": 612500
   },
-  "image-31926d01c0c9fd14.png": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-31926d01c0c9fd14.png",
-    "bytes": 679771
+  "latency-swimlanes-en-ae1f78ba5664.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/latency-swimlanes-en-ae1f78ba5664.svg",
+    "bytes": 11365
   },
-  "image-83ad5fd5395e248c.png": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-83ad5fd5395e248c.png",
-    "bytes": 699899
+  "latency-swimlanes-zh-ade36582fd63.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/latency-swimlanes-zh-ade36582fd63.svg",
+    "bytes": 11303
   },
-  "image-d0a79d5688a3832f.png": {
-    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/image-d0a79d5688a3832f.png",
-    "bytes": 761083
+  "mean-en-f11becdda053.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-en-f11becdda053.svg",
+    "bytes": 4402
+  },
+  "mean-zh-9813decb1811.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/mean-zh-9813decb1811.svg",
+    "bytes": 4404
+  },
+  "multiagent-27304b58f988.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/multiagent-27304b58f988.svg",
+    "bytes": 39672
+  },
+  "opponent15-en-11b47ffbd286.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/opponent15-en-11b47ffbd286.svg",
+    "bytes": 119184
+  },
+  "opponent15-zh-2a047237369c.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/opponent15-zh-2a047237369c.svg",
+    "bytes": 121393
+  },
+  "prompt-frame-3-annotated-b0e6968ac588.png": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/prompt-frame-3-annotated-b0e6968ac588.png",
+    "bytes": 944382
+  },
+  "survival-en-ac1c1d2c964d.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/survival-en-ac1c1d2c964d.svg",
+    "bytes": 2316
+  },
+  "survival-zh-6a9ca13d7dc7.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/survival-zh-6a9ca13d7dc7.svg",
+    "bytes": 2285
+  },
+  "zzz_iteration-75adc3037bab.svg": {
+    "url": "https://binary-husky.github.io/SystemOne-RSI/assets/zzz_iteration-75adc3037bab.svg",
+    "bytes": 427669
   }
 }
