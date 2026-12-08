@@ -136,6 +136,10 @@ Frame capture, inference, policy decisions, and action execution run independent
 
 With sufficient serving capacity and similarly timed replicas, three workers can ideally return results about L/3 apart while each inference still takes about L. The diagram illustrates scheduling; it does not report a measured threefold reduction in response latency.
 
+## Rule-based controller optimization
+
+Reasoning models can also perform fast, training-free optimization of the rule-based decision tree, both before and after decision-model optimization. Starting from `zzz-rsi-v2`, the GPT-6.2-Astra reasoning model revises the rule-based controller and is then evaluated on teams of varying complexity without additional training. [Watch the demonstration](https://public.agent-matrix.com/publish/auto/systemone-rsi-videos/rule-based-controller-optimization.mp4).
+
 ## Demonstrations
 
 | Environment | Videos |

@@ -39,7 +39,7 @@ table{border-top:2px solid #59616c;border-bottom:2px solid #59616c}th,td{border:
 <div><div class="meta-label">Research / 研究主题</div><!-- edit:b005:start --><p>参数化外置记忆与快速决策</p><!-- edit:b005:end --><!-- edit:b006:start --><p class="sub">27B 视觉语言模型 · 低秩适配（Low-Rank Adaptation, LoRA）</p><!-- edit:b006:end --></div>
 <div><div class="meta-label">Updated / 更新</div><!-- edit:b007:start --><p>2026 年 12 月 3 日</p><!-- edit:b007:end --><!-- edit:b008:start --><p class="sub">arXiv v2 图表同步</p><!-- edit:b008:end --></div>
 </div>
-<nav class="contents" aria-label="文章目录"><a href="#background">研究问题</a><a href="#method">方法</a><a href="#demo">演示</a><a href="#evidence">Zenless Zone Zero 结果</a><a href="#wukong">Black Myth: Wukong 实验</a><a href="#latency-control">延迟控制</a><a href="#limitations">讨论</a></nav>
+<nav class="contents" aria-label="文章目录"><a href="#background">研究问题</a><a href="#method">方法</a><a href="#demo">演示</a><a href="#evidence">Zenless Zone Zero 结果</a><a href="#wukong">Black Myth: Wukong 实验</a><a href="#latency-control">延迟控制</a><a href="#rule-controller">规则控制器优化</a><a href="#limitations">讨论</a></nav>
 </header>
 <figure class="lead-figure gif-hero" style="max-width:900px">
 <a href="#demo" aria-label="跳到真实环境演示视频"><img id="hero-gif" src="https://binary-husky.github.io/SystemOne-RSI/assets/systemone-rsi-demo-zh-5fddb03979e4.gif" width="960" height="310" fetchpriority="high" alt="System-One RSI 在《绝区零》与《黑神话·悟空》中的实时决策演示"></a>
@@ -164,8 +164,18 @@ table{border-top:2px solid #59616c;border-bottom:2px solid #59616c}th,td{border:
 <p>各泳道表示一个独立执行单元。虚线回执将实际执行时刻返回决策线程。该图为理想时序示意。</p>
 <p>若各推理副本耗时接近，连续结果的间隔约为 L/3，单次推理仍需约 L。新调度覆盖等待中的旧调度，动作队列满时丢弃最早等待的动作。系统分别测量推理周期、决策间隔和观测至动作完成的时间。并发数量需与服务容量匹配，避免请求排队抵消更新频率的提升。</p>
 </section>
+<section id="rule-controller">
+<h2><span class="section-number">7</span>Rule-Based Controller Optimization（基于规则的决策树优化）</h2>
+<p>借助推理模型的能力，无论是否已经完成决策模型的优化，都可以在基于规则的决策树上进行不涉及训练的快速优化。例如，在视频 5 中，我们在 zzz-rsi-v2 的基础上，使用 GPT-6.2-Astra 推理模型，对不同复杂队伍进行无训练泛化测试，取得良好表现。</p>
+<figure class="video-card" style="max-width:752px;margin:26px auto 0">
+<h3 class="video-title">Zenless Zone Zero：规则控制器无训练泛化<span>zzz-rsi-v2 + GPT-6.2-Astra</span></h3>
+<div class="video-player"><video id="video-rule-controller" playsinline preload="none" poster="https://binary-husky.github.io/SystemOne-RSI/assets/rule-controller-poster-bd1da4c38d30.jpg" aria-label="使用 GPT-6.2-Astra 推理模型优化规则控制器后的无训练泛化演示"><source data-src="https://public.agent-matrix.com/publish/auto/systemone-rsi-videos/rule-based-controller-optimization.mp4" type="video/mp4">浏览器不支持内嵌视频，请使用下方原片链接。</video><button type="button" class="video-play" aria-label="播放视频"><span aria-hidden="true">▶</span><span class="video-play-label">播放视频</span></button></div>
+<p class="media-error hidden" role="status">视频加载失败，请使用下方原片链接。</p>
+<figcaption>视频 5。在 zzz-rsi-v2 的基础上，使用 GPT-6.2-Astra 推理模型改写规则控制器，并对不同复杂队伍进行无训练泛化评测。<a href="https://public.agent-matrix.com/publish/auto/systemone-rsi-videos/rule-based-controller-optimization.mp4" target="_blank" rel="noopener">打开原片 ↗</a></figcaption>
+</figure>
+</section>
 <section id="limitations">
-<!-- edit:b076:start --><h2><span class="section-number">7</span>讨论与局限</h2><!-- edit:b076:end -->
+<!-- edit:b076:start --><h2><span class="section-number">8</span>讨论与局限</h2><!-- edit:b076:end -->
 <!-- edit:b077:start --><!-- edit:b077:end -->
 <!-- edit:b078:start --><ul class="limitations">
 <li>跨场景迁移仍需适配。本文实验用少量交互样本解决特定任务，不采集专家操作示范。完成 2–3 次迭代所需的数据，可在约 1–10 小时内采集。形成的策略仍依赖当前环境。迁移时可能需要修改提示词与控制规则，并采集新数据。</li>
@@ -211,6 +221,7 @@ Object.assign(translations,{"OODA 策略便于修改和迁移。控制规则明�
 Object.assign(translations,{"图 1 真实环境中的实时决策演示": "Figure 1. Real-time decision demonstrations in live environments.", "左侧为《绝区零》，右侧为《黑神话·悟空》。两段画面展示 System-One RSI 在真实游戏环境中以亚秒级 OODA 回路持续决策。": "Left: Zenless Zone Zero. Right: Black Myth: Wukong. Both clips show System-One RSI making continuous decisions through a subsecond OODA loop in live game environments."});
 Object.assign(translations,{"System-One RSI：通过少量练习为实时决策智能体构建肌肉记忆": "System-One RSI: Building Muscle Memory for Real-Time Agents through Reasoning-Guided Few-Shot Practice"});
 Object.assign(translations,{"长链推理帮助语言模型处理复杂任务，却难以支持亚秒级响应。以 JEV 为代表的 System One 决策模型响应迅速，但缺乏独立处理复杂任务所需的推理能力。System-One RSI 利用推理模型指导学习，将交互经验编码到 JEV 参数中。JEV 在线输出快速判断，决策回路将判断转化为行动。我们借助有限的真实交互，让智能体逐渐形成熟练响应能力。与在线强化学习方法相比，本文方法不需要沙箱，也不需要修改游戏引擎代码；与视觉-语言-动作（VLA）方法相比，本文方法不需要人类专家的操作示范数据，并可随 RSI 继续提升表现。": "Long-chain reasoning helps language models handle complex tasks but struggles to support subsecond responses. System One decision models such as JEV respond quickly, but lack the reasoning needed to handle complex tasks independently. System-One RSI uses reasoning models to guide learning and encode interaction experience in JEV parameters. JEV produces fast judgments that the decision loop turns into actions. Limited real interaction is used to help the agent develop skilled responses. Compared with online reinforcement learning, our method requires no sandbox and no game-engine code modifications. Compared with vision-language-action (VLA) methods, it requires no expert action demonstrations and can improve further through RSI."});
+Object.assign(translations,{"Rule-Based Controller Optimization（基于规则的决策树优化）": "Rule-Based Controller Optimization (rule-based decision tree optimization)", "借助推理模型的能力，无论是否已经完成决策模型的优化，都可以在基于规则的决策树上进行不涉及训练的快速优化。例如，在视频 5 中，我们在 zzz-rsi-v2 的基础上，使用 GPT-6.2-Astra 推理模型，对不同复杂队伍进行无训练泛化测试，取得良好表现。": "Reasoning models can perform fast, training-free optimization of the rule-based decision tree, both before and after decision-model optimization. For example, Video 5 starts from zzz-rsi-v2 and uses the GPT-6.2-Astra reasoning model to revise the rule-based controller, then evaluates training-free generalization on teams of varying complexity.", "Zenless Zone Zero：规则控制器无训练泛化": "Zenless Zone Zero: Training-free generalization with a rule-based controller", "规则控制器优化": "Controller optimization", "视频 5。在 zzz-rsi-v2 的基础上，使用 GPT-6.2-Astra 推理模型改写规则控制器，并对不同复杂队伍进行无训练泛化评测。": "Video 5. Starting from zzz-rsi-v2, the GPT-6.2-Astra reasoning model revises the rule-based controller, followed by a training-free generalization evaluation on teams of varying complexity.", "使用 GPT-6.2-Astra 推理模型优化规则控制器后的无训练泛化演示": "Training-free generalization demo after optimizing the rule-based controller with the GPT-6.2-Astra reasoning model"});
 const textEntries=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
